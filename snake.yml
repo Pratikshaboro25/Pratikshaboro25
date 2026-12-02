@@ -1,0 +1,36 @@
+name: Generate Snake Animation
+
+on:
+  schedule:
+    - cron: "0 0 * * *"  # Daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snake-animation
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate GitHub Contribution Grid Snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Pratikshaboro25
+          outputs: |
+            dist/github-contribution-grid-snake.svg?color_snake=#9D8CCF&color_dots=#F4EFE7,#E2D9F3,#C9BDE8,#B4A5E2,#9D8CCF
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#E0896A&color_dots=#161B22,#3A3150,#5A4F6E,#7F72A8,#B4A5E2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push to output branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: dist
+          publish_branch: output
+          destination_dir: .
