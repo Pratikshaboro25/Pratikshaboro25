@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratiksha Boro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, calm, confident — a product builder who makes study tools feel kind.
+   IDEA: a quiet study desk at golden hour; the portfolio is her open notebook.
+   PICTURE: illustrated desk scene with Mochi (the study buddy), laptop, notebook, plant and lamp.
+   COLOUR and TYPE: lavender field, peach support, deep violet accent; Nunito round headings, DM Sans body.
+   LAYOUT: sticky nav, poster hero, about, experience timeline, project cards, highlights, toolkit, contact, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F0FB,#17132A);--bg2:light-dark(#FFFFFF,#201B38);--peach:light-dark(#FBE4DA,#3A2633);
+--lav:light-dark(#E4DCF6,#2A2347);--ink:light-dark(#2A2240,#F1ECFB);--mute:light-dark(#62597A,#B9AFD3);
+--acc:light-dark(#6D5CA8,#B9A8F0);--coral:light-dark(#D9714E,#F0A285);--line:light-dark(#DCD3EE,#3A3260);
+--desk:light-dark(#E7C9B4,#4A3540);--deskd:light-dark(#D4AE95,#3B2A33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900;margin-bottom:10px}
+h3{font-size:20px;font-weight:800}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 34px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.logo{font:900 20px Nunito,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:22px;background:var(--peach);border:2px solid var(--acc);border-radius:50% 50% 45% 45%;display:inline-block}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;color:var(--mute);padding:8px 12px;border-radius:999px}
+.links a:hover,.links a:focus-visible{background:var(--lav);color:var(--ink);outline:none}
+/* hero */
+.hero{background:var(--lav);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hi{padding-bottom:clamp(40px,6vw,88px)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;margin-bottom:22px}
+.tag b{width:8px;height:8px;border-radius:50%;background:#58B66E;box-shadow:0 0 0 4px #58B66E33}
+h1{font-size:clamp(46px,7vw,84px);font-weight:900;letter-spacing:-.02em;margin-bottom:18px}
+.role{font-size:clamp(18px,2vw,22px);color:var(--mute);margin:0 0 30px;max-width:34ch}
+.role strong{color:var(--ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--acc);transition:transform .2s}
+.btn.p{background:var(--acc);color:var(--bg2)}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.scene{width:100%;height:auto;display:block}
+.mochi{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-6px) scaleY(1.03)}}
+@media(prefers-reduced-motion:reduce){.mochi{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+/* stats strip */
+.strip{background:var(--acc);color:var(--bg2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:26px max(5vw,18px)}
+.strip b{display:block;font:900 clamp(26px,3vw,36px) Nunito,sans-serif;line-height:1.1}
+.strip span{font-size:14px;opacity:.85}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about p{margin:0 0 16px;max-width:64ch}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:24px}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.facts li:last-child{border:0}.facts span{color:var(--mute)}.facts b{text-align:right}
+/* timeline */
+.alt{background:var(--bg2)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 34px 44px}
+.tl li:before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--peach);border:3px solid var(--acc)}
+.tl .when{font-size:14px;color:var(--acc);font-weight:700;white-space:nowrap}
+.tl h3{margin:4px 0 2px}.tl .co{color:var(--mute);font-weight:500;margin-bottom:8px}
+.tl p{margin:0;max-width:70ch}
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.proj{background:var(--bg2);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px color-mix(in srgb,var(--acc) 60%,transparent)}
+.proj .art{height:150px;display:grid;place-items:center}
+.proj .art svg{height:110px;width:auto}
+.proj .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj .sub{color:var(--acc);font-weight:700;font-size:14px;margin:0}
+.proj p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--lav);font-weight:500}
+.proj a.more{font-weight:700;color:var(--acc);text-decoration:none;align-self:flex-start;padding:6px 0}
+.proj a.more:hover{text-decoration:underline}
+/* highlights */
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hl .card{display:flex;flex-direction:column;gap:6px}
+.medal{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 15px Nunito,sans-serif;margin-bottom:6px}
+.hl p{margin:0;color:var(--mute);font-size:15px}
+/* toolkit */
+.tk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tk h3{font-size:17px;margin-bottom:12px}
+/* contact */
+.contact{background:var(--peach);text-align:center}
+.contact .lead{margin-inline:auto}
+.contact .btns{justify-content:center}
+.mail{margin-top:18px;font-size:15px;color:var(--mute)}
+footer{padding:26px max(5vw,18px);text-align:center;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:900px){.hl,.tk{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap,.about,.grid{grid-template-columns:minmax(0,1fr)}.hi{padding-bottom:8px}.links{display:none}}
+@media(max-width:480px){.hl,.tk{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Pratiksha</a>
+  <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#highlights">Highlights</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="hi">
+    <div class="tag"><b></b>Open to product roles</div>
+    <h1>Hi, I'm Pratiksha.</h1>
+    <p class="role">Product builder at <strong>IIT Kharagpur</strong> and co-founder of <strong>BulkEase</strong>. I turn problems I've lived through into products people come back to.</p>
+    <div class="btns">
+      <a class="btn p" href="#projects">See my work</a>
+      <a class="btn" href="#contact">Say hello</a>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 560 420" role="img" aria-label="Illustration of a study desk with a laptop, notebook, plant, lamp and Mochi, a small round study buddy">
+    <defs>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7C9"/><stop offset="1" stop-color="#FBD0BC"/></linearGradient>
+      <linearGradient id="mo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6F1"/><stop offset="1" stop-color="#F6D9CB"/></linearGradient>
+    </defs>
+    <!-- window -->
+    <rect x="300" y="20" width="200" height="200" rx="18" fill="url(#sun)" stroke="#fff" stroke-width="10"/>
+    <line x1="400" y1="20" x2="400" y2="220" stroke="#fff" stroke-width="8"/><line x1="300" y1="120" x2="500" y2="120" stroke="#fff" stroke-width="8"/>
+    <circle cx="450" cy="78" r="26" fill="#FFF3E2" opacity=".9"/>
+    <!-- shelf with books -->
+    <rect x="40" y="96" width="200" height="10" rx="4" fill="#C9BDE8"/>
+    <rect x="58" y="50" width="20" height="46" rx="3" fill="#9D8CCF"/><rect x="80" y="58" width="16" height="38" rx="3" fill="#F2B8A0"/>
+    <rect x="98" y="46" width="22" height="50" rx="3" fill="#B9D7C2"/><rect x="124" y="62" width="40" height="12" rx="3" transform="rotate(-18 144 68)" fill="#E9C46A"/>
+    <circle cx="206" cy="80" r="16" fill="#B9D7C2"/><rect x="196" y="80" width="20" height="16" rx="3" fill="#F2B8A0"/>
+    <!-- desk -->
+    <rect x="0" y="330" width="560" height="90" fill="var(--desk)"/>
+    <rect x="0" y="330" width="560" height="12" fill="var(--deskd)"/>
+    <!-- lamp -->
+    <path d="M490 330 l0-90 l-40-40" fill="none" stroke="#6D5CA8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M420 200 l48-14 l10 34 z" fill="#6D5CA8"/>
+    <path d="M430 222 L360 330 L520 330 Z" fill="#FFE7A8" opacity=".35"/>
+    <ellipse cx="490" cy="332" rx="30" ry="7" fill="#5A4F6E"/>
+    <!-- laptop -->
+    <rect x="120" y="190" width="210" height="135" rx="12" fill="#3A3255"/>
+    <rect x="132" y="202" width="186" height="111" rx="6" fill="#F4F0FB"/>
+    <rect x="132" y="202" width="124" height="111" rx="6" fill="#2A2240"/>
+    <rect x="140" y="212" width="108" height="60" rx="4" fill="#E06A5A"/><path d="M186 232 l18 10 l-18 10z" fill="#fff"/>
+    <rect x="140" y="280" width="80" height="6" rx="3" fill="#8F86A8"/><rect x="140" y="292" width="56" height="6" rx="3" fill="#5A5274"/>
+    <rect x="262" y="210" width="50" height="22" rx="5" fill="#E4DCF6"/><rect x="262" y="238" width="50" height="22" rx="5" fill="#FBE4DA"/><rect x="262" y="266" width="50" height="22" rx="5" fill="#E4DCF6"/>
+    <path d="M100 325 h250 l-14 14 h-222z" fill="#5A4F6E"/>
+    <!-- notebook -->
+    <g transform="rotate(-6 60 330)"><rect x="24" y="290" width="110" height="40" rx="5" fill="#fff" stroke="#DCD3EE" stroke-width="2"/>
+    <line x1="34" y1="302" x2="118" y2="302" stroke="#C9BDE8" stroke-width="2"/><line x1="34" y1="312" x2="104" y2="312" stroke="#C9BDE8" stroke-width="2"/><line x1="34" y1="322" x2="110" y2="322" stroke="#C9BDE8" stroke-width="2"/></g>
+    <!-- mug -->
+    <rect x="368" y="292" width="34" height="38" rx="6" fill="#9D8CCF"/><path d="M402 302 a10 10 0 0 1 0 20" fill="none" stroke="#9D8CCF" stroke-width="6"/>
+    <path d="M378 284 q6-10 0-18 M392 284 q6-10 0-18" fill="none" stroke="#C9BDE8" stroke-width="3" stroke-linecap="round"/>
+    <!-- mochi -->
+    <ellipse cx="458" cy="378" rx="44" ry="7" fill="#000" opacity=".12"/>
+    <g class="mochi">
+      <path d="M414 376 C410 330 432 306 458 306 C484 306 506 330 502 376 Z" fill="url(#mo)" stroke="#E8C3B0" stroke-width="2"/>
+      <path d="M448 308 q6-14 18-12" fill="none" stroke="#8CC59A" stroke-width="4" stroke-linecap="round"/><ellipse cx="470" cy="296" rx="9" ry="5" fill="#8CC59A" transform="rotate(-20 470 296)"/>
+      <circle cx="444" cy="344" r="4.5" fill="#2A2240"/><circle cx="472" cy="344" r="4.5" fill="#2A2240"/>
+      <path d="M452 354 q6 6 12 0" fill="none" stroke="#2A2240" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="434" cy="354" rx="7" ry="4" fill="#F4A6A0" opacity=".7"/><ellipse cx="482" cy="354" rx="7" ry="4" fill="#F4A6A0" opacity=".7"/>
+    </g>
+  </svg>
+</div></header>
+
+<section class="strip" aria-label="At a glance"><div class="wrap">
+  <div><b>4,000+</b><span>orders through BulkEase</span></div>
+  <div><b>5,000+</b><span>students across 4 colleges</span></div>
+  <div><b>3</b><span>product and ops internships</span></div>
+  <div><b>2</b><span>inter-hall gold and silver medals</span></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>About me</h2>
+    <p>I'm a BS-MS student in Exploration Geophysics at IIT Kharagpur, and somewhere along the way I fell for building products. My favourite problems are the ones I've seen up close: students overpaying for everyday things, or my sister struggling to revise from hours of YouTube lectures.</p>
+    <p>I work across the whole loop: talking to users, writing PRDs and user stories, shipping a scrappy MVP, watching the funnel and iterating. Lately I've been building AI-powered learning tools that keep the student in control, and that still work when the AI doesn't.</p>
+    <p>Outside product, I'm on the Senior Steering Committee of the North East Students' Forum, where I've helped run five editions of the North-East Festival.</p>
+  </div>
+  <div class="card">
+    <ul class="facts">
+      <li><span>Studying</span><b>BS-MS, IIT Kharagpur '27</b></li>
+      <li><span>Building</span><b>BulkEase, Mochi Notes</b></li>
+      <li><span>From</span><b>Guwahati, Assam</b></li>
+      <li><span>Loves</span><b>0→1 products, edtech, AI tools</b></li>
+      <li><span>Looking for</span><b>Product roles</b></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lead">From running a startup on campus to internships in product and operations.</p>
+  <ol class="tl">
+    <li><div class="when">Dec 2024 – Present</div><h3>Co-founder & CPO</h3><div class="co">BulkEase · IIT Kharagpur</div>
+      <p>Built a bootstrapped group-buying platform where students pool orders and buy straight from manufacturers at 15–20% lower prices. Owned product strategy, pricing and analytics, and grew it to 4,000+ orders from 5,000+ students across 4 colleges in six months.</p></li>
+    <li><div class="when">May – Jul 2025</div><h3>Product Intern</h3><div class="co">DevLaunch</div>
+      <p>Worked on product discovery, PRDs and user stories, and tracked funnels and activation metrics to decide what to build next.</p></li>
+    <li><div class="when">May – Aug 2024</div><h3>Product Management Intern</h3><div class="co">MindInc</div>
+      <p>Worked on product management: roadmaps, PRDs and user stories.</p></li>
+    <li><div class="when">May – Jul 2024</div><h3>Operations & Supply Chain Intern</h3><div class="co">LittleBox India · Shark Tank India funded</div>
+      <p>Worked on operations and supply chain at a Shark Tank India funded brand.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Things I've built</h2>
+  <p class="lead">A mix of products, data work and design, each one starting from a real problem.</p>
+  <div class="grid">
+    <article class="proj">
+      <div class="art" style="background:#E4DCF6"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M20 92 C16 46 36 20 60 20 C84 20 104 46 100 92Z" fill="#FFF6F1" stroke="#E8C3B0" stroke-width="2"/><circle cx="48" cy="58" r="4" fill="#2A2240"/><circle cx="72" cy="58" r="4" fill="#2A2240"/><path d="M54 67 q6 6 12 0" fill="none" stroke="#2A2240" stroke-width="2.5" stroke-linecap="round"/><path d="M56 22 q6-14 18-12" fill="none" stroke="#8CC59A" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <div class="body"><p class="sub">Chrome extension · edtech + AI</p><h3>Mochi Notes</h3>
+        <p>Helps JEE/NEET students revise YouTube lectures. Pin notes to the exact second, turn them into flashcards with Gemini or OpenAI (students approve every card), and review them with spaced repetition. Mochi, a little study buddy, grows as you study.</p>
+        <div class="chips"><span>JavaScript</span><span>Manifest V3</span><span>Gemini + OpenAI</span><span>Spaced repetition</span></div>
+        <a class="more" href="https://github.com/Pratikshaboro25/mochi-notes">View on GitHub →</a></div>
+    </article>
+    <article class="proj">
+      <div class="art" style="background:#FBE4DA"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M22 34 h76 l-8 46 h-60z" fill="#fff" stroke="#D9714E" stroke-width="3" stroke-linejoin="round"/><path d="M40 34 q0-20 20-20 q20 0 20 20" fill="none" stroke="#D9714E" stroke-width="3"/><circle cx="44" cy="56" r="7" fill="#9D8CCF"/><circle cx="60" cy="56" r="7" fill="#E9C46A"/><circle cx="76" cy="56" r="7" fill="#8CC59A"/></svg></div>
+      <div class="body"><p class="sub">Startup · campus commerce</p><h3>BulkEase</h3>
+        <p>Students pool their orders to buy straight from manufacturers. 4,000+ orders from 5,000+ students across 4 colleges in six months, at 15–20% lower prices. I led product strategy, dynamic pricing and analytics.</p>
+        <div class="chips"><span>Product strategy</span><span>Pricing</span><span>Growth</span><span>Analytics</span></div>
+        <a class="more" href="https://www.thebulkease.in">Visit BulkEase →</a></div>
+    </article>
+    <article class="proj">
+      <div class="art" style="background:#DCEFE2"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M14 86 h92" stroke="#2A2240" stroke-width="3"/><path d="M18 74 L36 60 L52 66 L70 40 L86 48 L104 22" fill="none" stroke="#6D5CA8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 48 L104 22" stroke="#D9714E" stroke-width="4" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="104" cy="22" r="5" fill="#D9714E"/></svg></div>
+      <div class="body"><p class="sub">Data · forecasting</p><h3>Sales Forecasting Pipeline</h3>
+        <p>A Pandas + Prophet pipeline over 9,800 records and 18 fields, with weekly and monthly aggregation, seasonality and holiday effects. Reached 19.16% MAPE on monthly forecasts for inventory planning.</p>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>Prophet</span></div>
+        <a class="more" href="https://github.com/Pratikshaboro25/Sales-Forecasting-Project">View on GitHub →</a></div>
+    </article>
+    <article class="proj">
+      <div class="art" style="background:#FFF1C9"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="34" y="14" width="52" height="74" rx="12" fill="#fff" stroke="#6D5CA8" stroke-width="3"/><rect x="44" y="26" width="32" height="20" rx="4" fill="#E4DCF6"/><circle cx="60" cy="64" r="10" fill="#FBE4DA" stroke="#D9714E" stroke-width="3"/><rect x="56" y="60" width="8" height="8" rx="2" fill="#D9714E"/></svg></div>
+      <div class="body"><p class="sub">Product design · Silver medal, GC '24</p><h3>Gericare</h3>
+        <p>A 24/7 medicine dispenser for elderly care, designed with design thinking and MVP testing to solve medicine adherence, along with an app for automated dispensing and caregiver monitoring.</p>
+        <div class="chips"><span>Design thinking</span><span>Figma</span><span>HealthTech</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band alt" id="highlights"><div class="wrap">
+  <h2>Highlights</h2>
+  <p class="lead">Competitions and community work I'm proud of.</p>
+  <div class="hl">
+    <div class="card"><div class="medal" style="background:#FFE8A3;color:#8A6400">1st</div><h3>Gold medal</h3><p>GC Case Study '24, IIT Kharagpur × Bajaj Auto</p></div>
+    <div class="card"><div class="medal" style="background:#E6E3EE;color:#5A5274">2nd</div><h3>Silver medal</h3><p>GC Product Design '24, IIT Kharagpur × Gericare</p></div>
+    <div class="card"><div class="medal" style="background:#FBE4DA;color:#B5603F">20</div><h3>Top 20 nationally</h3><p>BizPolicy Playbook 2025, MDI Gurgaon</p></div>
+    <div class="card"><div class="medal" style="background:#DCEFE2;color:#3E7B4F">NE</div><h3>Steering committee</h3><p>North East Students' Forum: 5 editions of the North-East Festival, 1K+ attendees</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="toolkit"><div class="wrap">
+  <h2>Toolkit</h2>
+  <p class="lead">What I reach for when I'm figuring out what to build, and then building it.</p>
+  <div class="tk">
+    <div class="card"><h3>Product</h3><div class="chips"><span>Discovery</span><span>PRDs</span><span>Roadmapping</span><span>MVPs</span><span>Agile & Scrum</span></div></div>
+    <div class="card"><h3>Analytics</h3><div class="chips"><span>SQL</span><span>Python</span><span>Excel</span><span>Power BI</span><span>Tableau</span><span>Funnels & cohorts</span></div></div>
+    <div class="card"><h3>Building</h3><div class="chips"><span>JavaScript</span><span>Chrome extensions</span><span>Git</span><span>APIs</span></div></div>
+    <div class="card"><h3>Design & AI</h3><div class="chips"><span>Figma</span><span>Gemini API</span><span>OpenAI API</span><span>GenAI</span></div></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build something kind</h2>
+  <p class="lead">Working on edtech, AI learning tools or products students love? I'd love to chat.</p>
+  <div class="btns">
+    <a class="btn p" href="https://www.linkedin.com/in/pratiksha-8a175424b/">LinkedIn</a>
+    <a class="btn" href="https://github.com/Pratikshaboro25">GitHub</a>
+    <a class="btn" href="mailto:pratikshaboro2601@gmail.com">Email me</a>
+  </div>
+  <p class="mail">pratikshaboro2601@gmail.com</p>
+</div></section>
+
+<footer>Made with care by Pratiksha Boro · Mochi says hi</footer>
+</body>
+</html>
